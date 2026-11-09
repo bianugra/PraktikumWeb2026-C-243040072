@@ -22,6 +22,15 @@ function App() {
   // TUGAS 1: state filter ("semua" | "belum" | "selesai")
   const [filter, setFilter] = useState("semua");
 
+  // FITUR TAMBAHAN: state tema ("gelap" | "terang")
+  const [tema, setTema] = useState(() => {
+    const temaTersimpan = localStorage.getItem("tema");
+    if (temaTersimpan) return temaTersimpan;
+    return window.matchMedia("(prefers-color-scheme: light)").matches
+      ? "terang"
+      : "gelap";
+  });
+
   // Efek A: dijalankan SEKALI saat App pertama kali tampil
   useEffect(() => {
     console.log("Aplikasi Daftar Tugas siap digunakan!");
@@ -37,6 +46,12 @@ function App() {
   useEffect(() => {
     localStorage.setItem("daftar-tugas", JSON.stringify(daftarTugas));
   }, [daftarTugas]);
+
+  // Efek D: terapkan tema ke halaman dan simpan pilihannya
+  useEffect(() => {
+    document.documentElement.setAttribute("data-tema", tema);
+    localStorage.setItem("tema", tema);
+  }, [tema]);
 
   // 2. Menambah tugas: buat array BARU berisi tugas lama + tugas baru
   const tambahTugas = (judul) => {
@@ -83,10 +98,31 @@ function App() {
 
   return (
     <div className="wadah">
-      <h1 className="judul">Daftar Tugas Praktikum</h1>
-      <p className="subjudul">
-        Laboratorium Informatika - Modul 2: React Lanjutan
-      </p>
+      <div className="kepala">
+        <div>
+          <h1 className="judul">Daftar Tugas Praktikum</h1>
+          <p className="subjudul">
+            Laboratorium Informatika - Modul 2: React Lanjutan
+          </p>
+        </div>
+
+        {/* Tombol ganti tema: className dinamis menandai pilihan yang aktif */}
+        <div className="segmen">
+          <button
+            className={tema === "terang" ? "segmen-item aktif" : "segmen-item"}
+            onClick={() => setTema("terang")}
+          >
+            Terang
+          </button>
+          <button
+            className={tema === "gelap" ? "segmen-item aktif" : "segmen-item"}
+            onClick={() => setTema("gelap")}
+          >
+            Gelap
+          </button>
+        </div>
+      </div>
+
       <Penghitung />
       <Kartu judul="Tambah Tugas Baru">
         <FormTugas onTambah={tambahTugas} />

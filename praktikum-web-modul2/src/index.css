@@ -1,0 +1,81 @@
+/* src/index.css - warna tema (gelap = bawaan) + latar halaman */
+* { box-sizing: border-box; }
+
+/* ===== MODE GELAP (ala Apple) ===== */
+:root,
+:root[data-tema="gelap"] {
+  color-scheme: dark;
+  --latar:
+    radial-gradient(ellipse 60% 45% at 12% 4%, rgba(90, 115, 135, 0.42) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 45% at 92% 38%, rgba(70, 76, 98, 0.38) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 28% 100%, rgba(88, 98, 82, 0.28) 0%, transparent 70%),
+    linear-gradient(180deg, #0B0C0F 0%, #16181C 100%);
+  --teks: #F5F5F7;
+  --teks-2: rgba(235, 235, 245, 0.62);
+  --teks-3: rgba(235, 235, 245, 0.38);
+  --kaca-atas: rgba(150, 168, 184, 0.26);
+  --kaca-bawah: rgba(62, 74, 88, 0.32);
+  --kaca-garis: rgba(255, 255, 255, 0.12);
+  --cincin: rgba(0, 0, 0, 0.55);
+  --rim-atas: rgba(255, 255, 255, 0.28);
+  --rim-bawah: rgba(255, 255, 255, 0.62);
+  --kilau: rgba(255, 255, 255, 0.10);
+  --bayangan: rgba(0, 0, 0, 0.45);
+  --kapsul: rgba(0, 0, 0, 0.26);
+  --kapsul-garis: rgba(255, 255, 255, 0.07);
+  --input: rgba(0, 0, 0, 0.28);
+  --aksen: #0A84FF;
+  --aksen-2: #0066D6;
+  --bahaya-teks: #FF6961;
+  --seg-aktif: rgba(0, 0, 0, 0.34);
+  --seg-aktif-teks: #FFFFFF;
+  --seg-bayang: inset 0 1px 4px rgba(0, 0, 0, 0.45), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  --seg-teks: rgba(235, 235, 245, 0.55);
+  --coret: rgba(235, 235, 245, 0.35);
+  --nonaktif-bg: rgba(255, 255, 255, 0.10);
+  --nonaktif-teks: rgba(235, 235, 245, 0.30);
+}
+
+/* ===== MODE TERANG ===== */
+:root[data-tema="terang"] {
+  color-scheme: light;
+  --latar:
+    radial-gradient(ellipse 60% 45% at 12% 4%, rgba(255, 255, 255, 0.95) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 45% at 92% 38%, rgba(190, 205, 235, 0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 28% 100%, rgba(210, 205, 235, 0.50) 0%, transparent 70%),
+    linear-gradient(180deg, #F2F2F7 0%, #DEE3EC 100%);
+  --teks: #1D1D1F;
+  --teks-2: rgba(60, 60, 67, 0.65);
+  --teks-3: rgba(60, 60, 67, 0.40);
+  --kaca-atas: rgba(255, 255, 255, 0.78);
+  --kaca-bawah: rgba(255, 255, 255, 0.42);
+  --kaca-garis: rgba(255, 255, 255, 0.85);
+  --cincin: rgba(60, 70, 90, 0.14);
+  --rim-atas: rgba(255, 255, 255, 1);
+  --rim-bawah: rgba(255, 255, 255, 0.95);
+  --kilau: rgba(255, 255, 255, 0.70);
+  --bayangan: rgba(31, 41, 55, 0.14);
+  --kapsul: rgba(255, 255, 255, 0.58);
+  --kapsul-garis: rgba(255, 255, 255, 0.95);
+  --input: rgba(255, 255, 255, 0.75);
+  --aksen: #007AFF;
+  --aksen-2: #0A62D0;
+  --bahaya-teks: #D70015;
+  --seg-aktif: rgba(255, 255, 255, 0.96);
+  --seg-aktif-teks: #1D1D1F;
+  --seg-bayang: 0 2px 8px rgba(31, 41, 55, 0.16), inset 0 1px 0 #FFFFFF;
+  --seg-teks: rgba(60, 60, 67, 0.62);
+  --coret: rgba(60, 60, 67, 0.35);
+  --nonaktif-bg: rgba(120, 120, 128, 0.16);
+  --nonaktif-teks: rgba(60, 60, 67, 0.35);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--latar);
+  background-attachment: fixed;
+  color: var(--teks);
+  font-family: -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

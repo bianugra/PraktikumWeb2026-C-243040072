@@ -1,26 +1,158 @@
-/* src/App.css */
-.wadah { max-width: 640px; margin: 40px auto; padding: 0 20px; font-family: Arial, sans-serif; color: #1F2937; }
-.judul { color: #1B365D; margin-bottom: 4px; }
-.subjudul { color: #687280; margin-top: 0; margin-bottom: 24px; }
-.kartu { background: #FFFFFF; border: 1px solid #D0D7DE; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 6px 1px rgba(0, 0, 0, 0.08); }
-.kartu h2 { margin-top: 0; font-size: 18px; color: #1B365D; }
+/* src/App.css - Liquid Glass + dukungan mode terang/gelap */
+.wadah { max-width: 640px; margin: 40px auto; padding: 0 20px; }
+
+.kepala {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.judul { margin: 0 0 4px; font-size: 30px; letter-spacing: -0.6px; color: var(--teks); }
+.subjudul { margin: 0; font-size: 14px; color: var(--teks-2); }
+
+/* ===== Kotak kaca ===== */
+.kartu {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 20px;
+  padding: 22px;
+  border-radius: 30px;
+  background: linear-gradient(160deg, var(--kaca-atas) 0%, var(--kaca-bawah) 100%);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  backdrop-filter: blur(30px) saturate(160%);
+  border: 1px solid var(--kaca-garis);
+  box-shadow:
+    0 0 0 1px var(--cincin),
+    0 18px 40px var(--bayangan),
+    inset 0 1px 0 var(--rim-atas),
+    inset 0 -1.5px 0 var(--rim-bawah);
+}
+.kartu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--kilau) 0%, transparent 32%);
+  pointer-events: none;
+}
+.kartu > * { position: relative; }
+.kartu h2 { margin: 0 0 14px; font-size: 18px; color: var(--teks); }
+
 .baris { display: flex; gap: 8px; }
-.input { flex: 1; padding: 10px; border: 1px solid #D0D7DE; border-radius: 6px; font-size: 14px; }
-.tombol { padding: 10px 16px; border: none; border-radius: 6px; background: #1B365D; color: #FFFFFF; font-weight: bold; cursor: pointer; }
-.tombol:disabled { background: #9CA3AF; cursor: not-allowed; }
-.tombol-merah { background: #DC2626; }
-.tombol-kecil { padding: 6px 10px; font-size: 12px; }
-.daftar { list-style: none; padding: 0; margin: 0; }
-.item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E7EB; }
-.item span { flex: 1; }
-.selesai { text-decoration: line-through; color: #9CA3AF; }
-.kosong { color: #687280; text-align: center; font-style: italic; }
-.galat { color: #DC2626; font-size: 13px; margin: 6px 0 0; }
-.ringkasan { font-size: 14px; color: #374151; }
 
+/* ===== Input ===== */
+.input {
+  flex: 1;
+  padding: 12px 18px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--teks);
+  background: var(--input);
+  border: 1px solid var(--kapsul-garis);
+  border-radius: 999px;
+  outline: none;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.14);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input::placeholder { color: var(--teks-3); }
+.input:focus {
+  border-color: var(--aksen);
+  box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.25);
+}
 
-/* Tugas 1 & 2 */
-.baris-filter { margin-bottom: 12px; }
-.tombol-filter { background: #E5E7EB; color: #374151; }
-.tombol-filter.aktif { background: #1B365D; color: #FFFFFF; }
+/* ===== Tombol berbentuk pil ===== */
+.tombol {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 600;
+  color: #FFFFFF;
+  cursor: pointer;
+  background: linear-gradient(180deg, var(--aksen) 0%, var(--aksen-2) 100%);
+  box-shadow:
+    0 6px 16px rgba(10, 132, 255, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.40),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.15s, filter 0.15s;
+}
+.tombol:hover { filter: brightness(1.1); }
+.tombol:active { transform: scale(0.97); }
+.tombol:disabled {
+  background: var(--nonaktif-bg);
+  color: var(--nonaktif-teks);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}
+.tombol-merah {
+  background: rgba(255, 69, 58, 0.16);
+  color: var(--bahaya-teks);
+  box-shadow: 0 0 0 1px rgba(255, 69, 58, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.tombol-merah:hover { background: rgba(255, 69, 58, 0.28); filter: none; }
+.tombol-kecil { padding: 7px 14px; font-size: 12px; }
+
+/* ===== Kontrol segmen (tombol tema + tombol filter) ===== */
+.segmen,
+.baris-filter {
+  display: flex;
+  width: fit-content;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--kaca-atas) 0%, var(--kaca-bawah) 100%);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--kaca-garis);
+  box-shadow:
+    0 0 0 1px var(--cincin),
+    inset 0 1px 0 var(--rim-atas),
+    inset 0 -1.5px 0 var(--rim-bawah);
+}
+.baris-filter { margin-bottom: 14px; }
+
+.segmen-item,
+.baris-filter .tombol-filter {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--seg-teks);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background 0.2s, color 0.2s;
+}
+.baris-filter .tombol-filter:hover { filter: none; color: var(--teks); }
+.segmen-item.aktif,
+.baris-filter .tombol-filter.aktif {
+  background: var(--seg-aktif);
+  color: var(--seg-aktif-teks);
+  box-shadow: var(--seg-bayang);
+}
+
+/* ===== Daftar: tiap tugas berupa kapsul ===== */
+.daftar { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--kapsul);
+  border: 1px solid var(--kapsul-garis);
+  border-radius: 20px;
+}
+.item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--aksen); cursor: pointer; }
+.item span { flex: 1; color: var(--teks); }
+.selesai { text-decoration: line-through; color: var(--coret) !important; }
+
+.kosong { color: var(--teks-2); text-align: center; font-style: italic; }
+.galat { color: var(--bahaya-teks); font-size: 13px; margin: 8px 4px 0; }
+.ringkasan { margin: 0 0 12px; font-size: 14px; color: var(--teks-2); }
 .tombol-hapus-selesai { margin-top: 16px; }

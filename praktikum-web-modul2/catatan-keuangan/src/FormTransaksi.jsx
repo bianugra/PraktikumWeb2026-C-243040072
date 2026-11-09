@@ -1,16 +1,15 @@
-// src/FormTransaksi.jsx - formulir terkendali, melapor ke induk lewat onTambah
 import { useState } from "react";
 
 function FormTransaksi({ onTambah }) {
   const [keterangan, setKeterangan] = useState("");
-  const [nominal, setNominal] = useState(""); // input selalu berupa teks
+  const [nominal, setNominal] = useState("");
   const [jenis, setJenis] = useState("pemasukan");
 
-  const angka = Number(nominal); // ubah teks menjadi angka
+  const angka = Number(nominal);
   const tidakValid = keterangan.trim() === "" || nominal === "" || angka <= 0;
 
   const tanganiKirim = (event) => {
-    event.preventDefault(); // cegah halaman reload
+    event.preventDefault();
     if (tidakValid) return;
 
     onTambah({
