@@ -3,7 +3,7 @@ import './globals.css';
 import Navbar from './components/Navbar';
 
 export const metadata = {
-  title: 'CineGlass — Movie & Anime Catalog',
+  title: 'NOPAT — Movie & Anime Catalog',
   description: 'Katalog film & anime dengan desain Liquid Glass, dibangun dengan Next.js 16 App Router.',
 };
 
@@ -25,7 +25,7 @@ export default function RootLayout({ children }) {
           <footer className="footer-wrap">
             <div className="footer-inner glass">
               <div>
-                <strong style={{ color: 'var(--text-primary)' }}>CineGlass</strong> — Praktikum Web 2026 · Modul 3 · NIM 243040072
+                <strong style={{ color: 'var(--text-primary)' }}>NOPAT</strong> — Praktikum Web 2026 · Modul 3 · NIM 243040072
               </div>
               <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', fontSize: '0.8rem' }}>
                 <span>Root Layout</span><span>·</span>

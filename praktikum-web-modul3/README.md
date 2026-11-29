@@ -1,4 +1,4 @@
-# CineGlass — Movie & Anime Catalog (Next.js 16)
+# NOPAT — Movie & Anime Catalog (Next.js 16)
 
 Tugas Terstruktur Praktikum Web 2026 (Modul 3) — Katalog Film & Anime versi Web Desktop dengan desain **Liquid Glass** (visionOS / Apple TV+ aesthetic) yang dipadukan dengan struktur & aksen warna dari referensi aplikasi film (*Welcome Back!*, *What's New?*, *Popular Movie*, *Watchlist*, *Category*, *Setting*).
 

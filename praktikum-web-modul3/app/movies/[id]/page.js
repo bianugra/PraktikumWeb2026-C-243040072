@@ -11,9 +11,9 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { id } = await params;
   const movie = getMovieById(id);
-  if (!movie) return { title: 'Film Not Found — CineGlass' };
+  if (!movie) return { title: 'Film Not Found — NOPAT' };
   return {
-    title: `${movie.title} (${movie.year}) — CineGlass`,
+    title: `${movie.title} (${movie.year}) — NOPAT`,
     description: movie.synopsis,
   };
 }

@@ -28,30 +28,28 @@
 }
 
 [data-theme='dark'] {
-  --bg-base: #0A0D14;
-  --bg-elevated: #121722;
-  --glass-bg: rgba(255, 255, 255, 0.065);
-  --glass-bg-strong: rgba(20, 25, 38, 0.75);
-  --glass-bg-hover: rgba(255, 255, 255, 0.12);
-  --glass-border: rgba(255, 255, 255, 0.16);
-  --glass-border-subtle: rgba(255, 255, 255, 0.12);
-  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
-  --glass-shadow-strong: 0 20px 50px rgba(0, 0, 0, 0.55);
-  --accent: #FF8C00;
-  --accent-dark: #FFA233;
-  --accent-light: rgba(255, 140, 0, 0.18);
-  --accent-glow: rgba(255, 140, 0, 0.35);
-  --text-primary: #F8FAFC;
-  --text-secondary: rgba(248, 250, 252, 0.72);
-  --text-muted: rgba(248, 250, 252, 0.48);
-  --pill-bg: rgba(255, 255, 255, 0.09);
-  --pill-border: rgba(255, 255, 255, 0.18);
+  --bg-base: #0D0F14;
+  --bg-elevated: #141720;
+  --glass-bg: rgba(255, 255, 255, 0.055);
+  --glass-bg-strong: rgba(24, 27, 36, 0.78);
+  --glass-bg-hover: rgba(255, 255, 255, 0.10);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-border-subtle: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 10px 32px rgba(0, 0, 0, 0.48);
+  --glass-shadow-strong: 0 20px 54px rgba(0, 0, 0, 0.62);
+  --accent: #F97316;
+  --accent-dark: #FB923C;
+  --accent-light: rgba(249, 115, 22, 0.15);
+  --accent-glow: rgba(249, 115, 22, 0.25);
+  --text-primary: #F3F4F6;
+  --text-secondary: rgba(243, 244, 246, 0.65);
+  --text-muted: rgba(243, 244, 246, 0.42);
+  --pill-bg: rgba(255, 255, 255, 0.07);
+  --pill-border: rgba(255, 255, 255, 0.13);
   --backdrop-grad:
-    radial-gradient(ellipse at 12% 18%, rgba(255, 140, 0, 0.18) 0%, transparent 45%),
-    radial-gradient(ellipse at 86% 14%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
-    radial-gradient(ellipse at 75% 85%, rgba(139, 92, 246, 0.14) 0%, transparent 45%),
-    linear-gradient(155deg, #070A10 0%, #0D1320 50%, #090D16 100%);
-  --wave-stroke: rgba(255, 255, 255, 0.08);
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.04) 0%, transparent 55%),
+    linear-gradient(165deg, #090B0F 0%, #10131B 50%, #0B0D12 100%);
+  --wave-stroke: rgba(255, 255, 255, 0.05);
 }
 
 *,

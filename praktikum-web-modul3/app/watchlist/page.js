@@ -2,7 +2,7 @@ import { MOVIES } from '../data/movies';
 import WatchlistClient from './WatchlistClient';
 
 export const metadata = {
-  title: 'Watchlist — CineGlass',
+  title: 'Watchlist — NOPAT',
   description: 'Daftar film dan anime pilihan yang disimpan di Watchlist Anda.',
 };
 

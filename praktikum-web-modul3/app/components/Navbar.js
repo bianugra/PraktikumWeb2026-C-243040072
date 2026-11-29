@@ -37,7 +37,7 @@ export default function Navbar() {
           <span className="brand-orb">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><polygon points="7 5 20 12 7 19 7 5"/></svg>
           </span>
-          CineGlass
+          NOPAT
         </Link>
 
         <div className="nav-links">

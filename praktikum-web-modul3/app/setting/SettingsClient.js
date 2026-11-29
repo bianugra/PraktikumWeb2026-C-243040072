@@ -62,7 +62,7 @@ export default function SettingsClient() {
             <span style={{ fontSize: '0.84rem', color: 'var(--accent)', fontWeight: 600 }}>Sort ↑↓</span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <Row title="CineGlass+" desc="4K HDR & Anime Pass · Renews Dec 29">
+            <Row title="NOPAT+" desc="4K HDR & Anime Pass · Renews Dec 29">
               <div style={{ fontWeight: 700, color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>$6.99 ›</div>
             </Row>
             <Row title="IMAX Enhanced Pass" desc="Spatial Audio & Director's Cut · Renews Dec 29">

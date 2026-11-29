@@ -2,8 +2,8 @@ import { Suspense } from 'react';
 import CategoryTabs from './CategoryTabs';
 
 export const metadata = {
-  title: 'Categories — CineGlass',
-  description: 'Jelajahi film dan anime berdasarkan genre di CineGlass.',
+  title: 'Categories — NOPAT',
+  description: 'Jelajahi film dan anime berdasarkan genre di NOPAT.',
 };
 
 export default function CategoryLayout({ children }) {
