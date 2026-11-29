@@ -2,8 +2,10 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { useThemeState } from '../components/ThemeToggle';
 
 export default function SettingsClient() {
+  const { isDark, toggle: toggleTheme } = useThemeState();
   const [shareFamily, setShareFamily] = useState(true);
   const [dolby, setDolby] = useState(true);
   const [autoplay, setAutoplay] = useState(false);
@@ -20,7 +22,7 @@ export default function SettingsClient() {
   );
 
   const Toggle = ({ on, set }) => (
-    <button type="button" role="switch" aria-checked={on} data-on={on} onClick={() => set(v => !v)} className="toggle">
+    <button type="button" role="switch" aria-checked={on} data-on={on} onClick={set} className="toggle">
       <span className="toggle-thumb" />
     </button>
   );
@@ -32,14 +34,27 @@ export default function SettingsClient() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <Link href="/" className="pill" style={{ width: 40, height: 40, padding: 0, display: 'grid', placeItems: 'center', fontWeight: 700 }}>←</Link>
           <div>
-            <h1 style={{ fontSize: '1.7rem', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>Subscriptions</h1>
-            <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>Liquid Glass Preferences · visionOS Style</p>
+            <h1 style={{ fontSize: '1.7rem', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>Settings &amp; Subscriptions</h1>
+            <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>Liquid Glass Preferences · Light &amp; Dark Mode</p>
           </div>
         </div>
-        <span style={{ padding: '5px 13px', borderRadius: 9999, background: 'rgba(34,197,94,0.12)', border: '1px solid rgba(34,197,94,0.35)', color: '#16a34a', fontSize: '0.78rem', fontWeight: 700 }}>● Active</span>
+        <span style={{ padding: '5px 13px', borderRadius: 9999, background: 'rgba(34,197,94,0.14)', border: '1px solid rgba(34,197,94,0.35)', color: '#16a34a', fontSize: '0.78rem', fontWeight: 700 }}>● Active</span>
       </div>
 
       <div className="glass-strong" style={{ borderRadius: 28, padding: '24px 28px', display: 'flex', flexDirection: 'column', gap: 22 }}>
+        {/* Appearance / Dark Mode */}
+        <section>
+          <h2 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 12 }}>Appearance</h2>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <Row
+              title="Dark Mode"
+              desc={isDark ? 'Aktif — Tampilan Liquid Glass gelap sinematik.' : 'Nonaktif — Tampilan Liquid Glass terang.'}
+            >
+              <Toggle on={isDark} set={toggleTheme} />
+            </Row>
+          </div>
+        </section>
+
         {/* Active subscriptions */}
         <section>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
@@ -56,34 +71,26 @@ export default function SettingsClient() {
           </div>
         </section>
 
-        {/* Options */}
-        <section>
-          <h2 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 12 }}>Options</h2>
-          <div className="glass" style={{ borderRadius: 18, padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>CineGlass All-in-One</div>
-            <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
-              Nikmati ribuan film, anime, dan konten premium. Termasuk akses ke semua kategori dan kualitas 4K Dolby Vision.
-            </p>
-            <span style={{ fontSize: '0.84rem', color: 'var(--accent)', fontWeight: 700, cursor: 'pointer' }}>Coba Sekarang</span>
-          </div>
-        </section>
-
         {/* Preferences */}
         <section>
           <h2 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 12 }}>Preferences</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <Row title="Share with Family" desc="Subscriptions shared automatically with your family.">
-              <Toggle on={shareFamily} set={setShareFamily} />
+              <Toggle on={shareFamily} set={() => setShareFamily((v) => !v)} />
             </Row>
             <Row title="4K Dolby Vision & Liquid HDR" desc="Stream highest available bitrate on desktop displays.">
-              <Toggle on={dolby} set={setDolby} />
+              <Toggle on={dolby} set={() => setDolby((v) => !v)} />
             </Row>
             <Row title="Autoplay Trailers" desc="Preview trailers automatically when hovering featured titles.">
-              <Toggle on={autoplay} set={setAutoplay} />
+              <Toggle on={autoplay} set={() => setAutoplay((v) => !v)} />
             </Row>
             <Row title={`Subtitle: ${sub}`} desc="Pilih bahasa subtitle default.">
-              <button type="button" onClick={() => setSub(s => s === 'Indonesia / English' ? 'English (CC)' : 'Indonesia / English')}
-                className="pill" style={{ padding: '7px 14px', fontSize: '0.82rem', whiteSpace: 'nowrap' }}>
+              <button
+                type="button"
+                onClick={() => setSub((s) => (s === 'Indonesia / English' ? 'English (CC)' : 'Indonesia / English'))}
+                className="pill"
+                style={{ padding: '7px 14px', fontSize: '0.82rem', whiteSpace: 'nowrap' }}
+              >
                 Switch
               </button>
             </Row>
