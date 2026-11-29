@@ -3,9 +3,8 @@ import './globals.css';
 import Navbar from './components/Navbar';
 
 export const metadata = {
-  title: 'CineGlass — Liquid Glass Movie & Anime Catalog',
-  description:
-    'Web catalog film & anime dengan desain Liquid Glass modern, dibangun menggunakan Next.js 16 App Router.',
+  title: 'CineGlass — Movie & Anime Catalog',
+  description: 'Katalog film & anime dengan desain Liquid Glass, dibangun dengan Next.js 16 App Router.',
 };
 
 export default function RootLayout({ children }) {
@@ -13,27 +12,27 @@ export default function RootLayout({ children }) {
     <html lang="id">
       <body>
         <div className="ambient-backdrop" aria-hidden="true">
-          <div className="ambient-waves" />
+          <div className="ambient-noise" />
         </div>
 
         <div className="app-shell">
-          <Suspense fallback={<div style={{ height: '74px' }} />}>
+          <Suspense fallback={<div style={{ height: 70 }} />}>
             <Navbar />
           </Suspense>
 
           <main className="page-container">{children}</main>
 
-          <footer className="glass-footer">
-            <div className="glass-footer-inner liquid-glass">
+          <footer className="footer-wrap">
+            <div className="footer-inner glass">
               <div>
-                <strong style={{ color: '#fff' }}>CineGlass</strong> — Praktikum Web 2026 (Modul 3 • Next.js 16)
+                <strong style={{ color: 'var(--text-primary)' }}>CineGlass</strong> — Praktikum Web 2026 · Modul 3 · NIM 243040072
               </div>
-              <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-                <span>Root Layout + Active Link</span>
-                <span>•</span>
-                <span>Nested Layout</span>
-                <span>•</span>
-                <span>Dynamic Route [id]</span>
+              <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', fontSize: '0.8rem' }}>
+                <span>Root Layout</span><span>·</span>
+                <span>Active Link</span><span>·</span>
+                <span>Nested Layout</span><span>·</span>
+                <span>Dynamic Route [id]</span><span>·</span>
+                <span>not-found.js</span>
               </div>
             </div>
           </footer>

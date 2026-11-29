@@ -1,36 +1,34 @@
 import Link from 'next/link';
-import WatchlistButton from './WatchlistButton';
+import WLButton from './WatchlistButton';
 
 export default function MovieCard({ movie }) {
   return (
-    <article className="movie-card liquid-glass">
-      <div className="movie-poster-wrap">
+    <article className="movie-card glass">
+      <div className="poster-wrap">
         <Link href={`/movies/${movie.id}`} style={{ display: 'block', width: '100%', height: '100%' }}>
           <img
             src={movie.poster}
             alt={movie.title}
-            className="movie-poster-img"
+            className="poster-img"
             loading="lazy"
           />
         </Link>
 
-        <span className="movie-rating-pill">
-          <span>★</span>
-          <span>{movie.rating.toFixed(1)}</span>
+        <span className="rating-badge">
+          <span className="rating-star">★</span>
+          {movie.rating.toFixed(1)}
         </span>
 
-        <WatchlistButton movieId={movie.id} compact />
+        <WLButton movieId={movie.id} compact />
 
-        <span className="movie-quality-pill">{movie.quality}</span>
+        <span className="quality-badge">{movie.quality}</span>
       </div>
 
-      <Link href={`/movies/${movie.id}`} className="movie-card-body">
-        <h3 className="movie-card-title">{movie.title}</h3>
-        <div className="movie-card-meta">
-          <span style={{ textTransform: 'capitalize' }}>{movie.category}</span>
-          <span>
-            {movie.year} • {movie.duration}
-          </span>
+      <Link href={`/movies/${movie.id}`} className="card-body">
+        <div className="card-title">{movie.title}</div>
+        <div className="card-meta">
+          <span className="card-cat">{movie.category}</span>
+          <span style={{ fontSize: '0.76rem' }}>{movie.year}</span>
         </div>
       </Link>
     </article>
