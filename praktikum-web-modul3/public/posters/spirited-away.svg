@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 580" width="400" height="580">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="55%" stop-color="#061a1d"/>
+      <stop offset="100%" stop-color="#05070c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#061a1d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="580" fill="url(#bg)"/>
+  <rect width="400" height="580" fill="url(#glow)"/>
+  <g stroke="#5eead4" stroke-opacity="0.18" fill="none" stroke-width="1.5">
+    <circle cx="200" cy="230" r="155"/>
+    <circle cx="200" cy="230" r="115"/>
+    <circle cx="200" cy="230" r="75"/>
+    <path d="M0 430 Q 200 370 400 430"/>
+    <path d="M0 455 Q 200 395 400 455"/>
+    <path d="M0 480 Q 200 420 400 480"/>
+  </g>
+  <circle cx="200" cy="230" r="54" fill="#5eead4" fill-opacity="0.14" stroke="#5eead4" stroke-opacity="0.55" stroke-width="2"/>
+  <polygon points="188,208 228,230 188,252" fill="#ffffff" fill-opacity="0.92"/>
+  <rect x="24" y="24" width="175" height="30" rx="15" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.28)"/>
+  <text x="111" y="44" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4" fill="#ffffff">2001 • GHIBLI</text>
+  <text x="200" y="455" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="900" letter-spacing="2" fill="#ffffff">SPIRITED</text>
+  <text x="200" y="492" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" letter-spacing="4" fill="#5eead4">AWAY</text>
+  <rect x="130" y="518" width="140" height="4" rx="2" fill="#5eead4" fill-opacity="0.7"/>
+</svg>
