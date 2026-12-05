@@ -14,6 +14,8 @@ const dataAwal = MOVIES.map((m, idx) => ({
   rating: m.rating,
   category: m.category,
   director: m.director,
+  cast: m.cast || ['—'],
+  tagline: m.tagline || `${m.director} · ${m.year}`,
   quality: m.quality || '1080p',
   watchlist: Boolean(m.featured),
   poster: m.poster || DEFAULT_POSTER,
