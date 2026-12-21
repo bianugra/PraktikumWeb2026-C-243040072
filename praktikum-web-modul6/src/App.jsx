@@ -1,4 +1,3 @@
-// src/App.jsx (Integrasi Lengkap TaskForm + TaskList)
 import { useState, useEffect } from "react";
 import "./App.css";
 import TaskForm from "./components/TaskForm";
@@ -40,7 +39,7 @@ function App() {
   return (
     <div className="wadah">
       <header className="header-app">
-        <h1>Papan Kanban Tugas Mandiri</h1>
+        <h1>Manajemen Tugas Harian</h1>
         <p>Aplikasi Papan Kanban Praktikum Web - Modul 6</p>
       </header>
 
